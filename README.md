@@ -1,2 +1,5 @@
-# codefaiz-munazza-accounting-and-invoicing-system
-Accounting and Invoicing System by Munazza khan
+# Accounting and Invoicing System
+
+Built by **Munazza khan** with CodeFaiz Studio.
+
+Live website: https://smartestdeveloper.tech/munazza/accounting-and-invoicing-system/

@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LedgerFlow — Accounting & Invoicing System</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+            <path d="M8 7h6" />
+            <path d="M8 11h8" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">LedgerFlow</div>
+          <div class="brand-sub" id="sidebarCompanyName">Acme Studio LLC</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Primary Navigation">
+        <div class="nav-group-label">Overview</div>
+        <button class="nav-item active" data-view="dashboard">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          <span>Dashboard</span>
+        </button>
+
+        <div class="nav-group-label">Sales &amp; Purchases</div>
+        <button class="nav-item" data-view="invoices">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          <span>Invoices</span>
+          <span class="nav-badge" id="badgeInvoices">0</span>
+        </button>
+        <button class="nav-item" data-view="bills">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></svg>
+          <span>Bills</span>
+          <span class="nav-badge" id="badgeBills">0</span>
+        </button>
+        <button class="nav-item" data-view="payments">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+          <span>Payments</span>
+        </button>
+        <button class="nav-item" data-view="expenses">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
+          <span>Expenses</span>
+        </button>
+
+        <div class="nav-group-label">Accounting &amp; Reports</div>
+        <button class="nav-item" data-view="accounts">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M3 10h18"/><path d="M5 6l7-3 7 3"/><path d="M4 10v11"/><path d="M20 10v11"/><path d="M8 14v3"/><path d="M12 14v3"/><path d="M16 14v3"/></svg>
+          <span>Accounts</span>
+        </button>
+        <button class="nav-item" data-view="ledger">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg>
+          <span>General Ledger</span>
+        </button>
+        <button class="nav-item" data-view="pnl">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="20" y2="10"/><line x1="18" x2="18" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="16"/></svg>
+          <span>Profit &amp; Loss</span>
+        </button>
+
+        <div class="nav-group-label">System</div>
+        <button class="nav-item" data-view="settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Settings &amp; Backup</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="balance-pill">
+          <span class="dot"></span>
+          <span id="sidebarBalanceCheck">Books Balanced</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile Backdrop -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <h1 class="page-title" id="pageTitle">Dashboard</h1>
+            <p class="page-subtitle" id="pageSubtitle">Financial summary &amp; recent activity</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-secondary btn-sm" id="quickJournalBtn">+ Journal Entry</button>
+          <button class="btn btn-secondary btn-sm" id="quickExpenseBtn">+ Expense</button>
+          <button class="btn btn-primary btn-sm" id="quickInvoiceBtn">+ New Invoice</button>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <!-- DASHBOARD VIEW -->
+        <section class="view active" id="view-dashboard">
+          <div class="kpi-grid" id="dashboardKpis"></div>
+
+          <div class="dashboard-grid">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Revenue vs Expenses</h2>
+                  <p class="card-sub">Monthly comparison across recorded entries</p>
+                </div>
+                <div class="legend-inline">
+                  <span class="legend-dot rev"></span> Revenue
+                  <span class="legend-dot exp"></span> Expenses
+                </div>
+              </div>
+              <div class="chart-container" id="cashflowChart"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Account Summary</h2>
+                  <p class="card-sub">Key asset &amp; liability balances</p>
+                </div>
+                <button class="btn-link" data-nav="accounts">View all</button>
+              </div>
+              <div class="mini-account-list" id="dashboardAccounts"></div>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Open Invoices</h2>
+                  <p class="card-sub">Awaiting customer payment</p>
+                </div>
+                <button class="btn-link" data-nav="invoices">All invoices</button>
+              </div>
+              <div class="table-wrap" id="dashboardOpenInvoices"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Recent Ledger Postings</h2>
+                  <p class="card-sub">Latest double-entry transactions</p>
+                </div>
+                <button class="btn-link" data-nav="ledger">Full ledger</button>
+              </div>
+              <div class="table-wrap" id="dashboardRecentLedger"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- INVOICES VIEW -->
+        <section class="view" id="view-invoices">
+          <div class="view-toolbar">
+            <div class="filter-group">
+              <input type="search" class="input" id="invoiceSearch" placeholder="Search invoice # or customer..." />
+              <select class="input" id="invoiceStatusFilter">
+                <option value="all">All Statuses</option>
+                <option value="Draft">Draft</option>
+                <option value="Sent">Sent</option>
+                <option value="Partial">Partial</option>
+                <option value="Paid">Paid</option>
+                <option value="Overdue">Overdue</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" id="newInvoiceBtn">+ Create Invoice</button>
+          </div>
+          <div class="summary-strip" id="invoiceSummaryStrip"></div>
+          <div class="card">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Invoice #</th>
+                    <th>Customer</th>
+                    <th>Issue Date</th>
+                    <th>Due Date</th>
+                    <th class="num">Total</th>
+                    <th class="num">Paid</th>
+                    <th class="num">Balance</th>
+                    <th>Status</th>
+                    <th class="actions-col">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="invoicesTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- BILLS VIEW -->
+        <section class="view" id="view-bills">
+          <div class="view-toolbar">
+            <div class="filter-group">
+              <input type="search" class="input" id="billSearch" placeholder="Search bill # or vendor..." />
+              <select class="input" id="billStatusFilter">
+                <option value="all">All Statuses</option>
+                <option value="Unpaid">Unpaid</option>
+                <option value="Partial">Partial</option>
+                <option value="Paid">Paid</option>
+                <option value="Overdue">Overdue</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" id="newBillBtn">+ Record Bill</button>
+          </div>
+          <div class="summary-strip" id="billSummaryStrip"></div>
+          <div class="card">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Bill #</th>
+                    <th>Vendor</th>
+                    <th>Category</th>
+                    <th>Bill Date</th>
+                    <th>Due Date</th>
+                    <th class="num">Total</th>
+                    <th class="num">Paid</th>
+                    <th class="num">Balance</th>
+                    <th>Status</th>
+                    <th class="actions-col">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="billsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAYMENTS VIEW -->
+        <section class="view" id="view-payments">
+          <div class="view-toolbar">
+            <div class="filter-group">
+              <input type="search" class="input" id="paymentSearch" placeholder="Search party, ref # or document..." />
+              <select class="input" id="paymentTypeFilter">
+                <option value="all">All Payments</option>
+                <option value="Received">Received (Customer)</option>
+                <option value="Sent">Sent (Vendor)</option>
+              </select>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-secondary" id="recordVendorPaymentBtn">- Pay Vendor Bill</button>
+              <button class="btn btn-primary" id="recordCustomerPaymentBtn">+ Receive Payment</button>
+            </div>
+          </div>
+          <div class="summary-strip" id="paymentSummaryStrip"></div>
+          <div class="card">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th>Party</th>
+                    <th>Linked Document</th>
+                    <th>Method</th>
+                    <th>Account</th>
+                    <th>Reference</th>
+                    <th class="num">Amount</th>
+                    <th class="actions-col">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="paymentsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- EXPENSES VIEW -->
+        <section class="view" id="view-expenses">
+          <div class="view-toolbar">
+            <div class="filter-group">
+              <input type="search" class="input" id="expenseSearch" placeholder="Search vendor or description..." />
+              <select class="input" id="expenseCategoryFilter">
+                <option value="all">All Expense Accounts</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" id="newExpenseBtn">+ Record Expense</button>
+          </div>
+          <div class="summary-strip" id="expenseSummaryStrip"></div>
+          <div class="card">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Payee / Vendor</th>
+                    <th>Expense Account</th>
+                    <th>Paid From</th>
+                    <th>Description</th>
+                    <th class="num">Amount</th>
+                    <th class="actions-col">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="expensesTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ACCOUNTS & ACCOUNT DETAILED VIEW -->
+        <section class="view" id="view-accounts">
+          <div id="accountsListPanel">
+            <div class="view-toolbar">
+              <div class="filter-group">
+                <input type="search" class="input" id="accountSearch" placeholder="Search account code or name..." />
+                <select class="input" id="accountTypeFilter">
+                  <option value="all">All Types</option>
+                  <option value="Asset">Asset</option>
+                  <option value="Liability">Liability</option>
+                  <option value="Equity">Equity</option>
+                  <option value="Revenue">Revenue</option>
+                  <option value="Expense">Expense</option>
+                </select>
+              </div>
+              <button class="btn btn-primary" id="newAccountBtn">+ Add Account</button>
+            </div>
+            <div class="summary-strip" id="accountSummaryStrip"></div>
+            <div class="card">
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Code</th>
+                      <th>Account Name</th>
+                      <th>Type</th>
+                      <th>Normal Balance</th>
+                      <th class="num">Total Debits</th>
+                      <th class="num">Total Credits</th>
+                      <th class="num">Current Balance</th>
+                      <th class="actions-col">Details</th>
+                    </tr>
+                  </thead>
+                  <tbody id="accountsTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Account Detailed Statement Sub-view -->
+          <div id="accountDetailPanel" class="hidden">
+            <div class="view-toolbar">
+              <div class="btn-row">
+                <button class="btn btn-secondary" id="backToAccountsBtn">&larr; Back to Chart of Accounts</button>
+                <select class="input" id="accountDetailSwitcher"></select>
+              </div>
+              <div class="btn-row">
+                <button class="btn btn-secondary" id="exportAccountDetailCsvBtn">Export CSV</button>
+                <button class="btn btn-secondary" id="printAccountDetailBtn">Print Statement</button>
+              </div>
+            </div>
+            <div class="card printable-card" id="accountDetailCard"></div>
+          </div>
+        </section>
+
+        <!-- GENERAL LEDGER VIEW (With Debit/Credit & Trial Balance) -->
+        <section class="view" id="view-ledger">
+          <div class="view-toolbar">
+            <div class="tabs" id="ledgerTabs">
+              <button class="tab-btn active" data-ledger-tab="journal">Journal Ledger</button>
+              <button class="tab-btn" data-ledger-tab="trial-balance">Trial Balance</button>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-secondary" id="exportLedgerCsvBtn">Export CSV</button>
+              <button class="btn btn-primary" id="newJournalEntryBtn">+ Manual Debit / Credit Entry</button>
+            </div>
+          </div>
+
+          <div id="ledgerJournalTab">
+            <div class="filter-bar card">
+              <div class="filter-group">
+                <input type="search" class="input" id="ledgerSearch" placeholder="Search description, ref, or account..." />
+                <select class="input" id="ledgerAccountFilter">
+                  <option value="all">All Accounts</option>
+                </select>
+                <select class="input" id="ledgerSourceFilter">
+                  <option value="all">All Sources</option>
+                  <option value="Invoice">Invoice</option>
+                  <option value="Bill">Bill</option>
+                  <option value="Payment">Payment</option>
+                  <option value="Expense">Expense</option>
+                  <option value="Manual">Manual Journal</option>
+                </select>
+                <input type="date" class="input" id="ledgerFromDate" title="From date" />
+                <input type="date" class="input" id="ledgerToDate" title="To date" />
+              </div>
+            </div>
+            <div class="card">
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Entry #</th>
+                      <th>Source</th>
+                      <th>Account</th>
+                      <th>Description / Memo</th>
+                      <th class="num">Debit</th>
+                      <th class="num">Credit</th>
+                      <th class="actions-col">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ledgerTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div id="ledgerTrialBalanceTab" class="hidden">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Trial Balance</h2>
+                  <p class="card-sub">Verification that total debits equal total credits across all accounts</p>
+                </div>
+                <span id="trialBalanceStatusBadge"></span>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Code</th>
+                      <th>Account</th>
+                      <th>Type</th>
+                      <th class="num">Debit Balance</th>
+                      <th class="num">Credit Balance</th>
+                    </tr>
+                  </thead>
+                  <tbody id="trialBalanceTableBody"></tbody>
+                  <tfoot id="trialBalanceTableFoot"></tfoot>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PROFIT & LOSS VIEW -->
+        <section class="view" id="view-pnl">
+          <div class="view-toolbar">
+            <div class="filter-group">
+              <select class="input" id="pnlPeriodPreset">
+                <option value="all">All Time</option>
+                <option value="this-month">This Month</option>
+                <option value="last-month">Last Month</option>
+                <option value="this-year">This Year</option>
+                <option value="custom">Custom Range</option>
+              </select>
+              <input type="date" class="input hidden" id="pnlFromDate" />
+              <input type="date" class="input hidden" id="pnlToDate" />
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-secondary" id="exportPnlCsvBtn">Export CSV</button>
+              <button class="btn btn-primary" id="printPnlBtn">Print Report</button>
+            </div>
+          </div>
+          <div class="summary-strip" id="pnlSummaryStrip"></div>
+          <div class="card printable-card" id="pnlStatementCard"></div>
+        </section>
+
+        <!-- SETTINGS & BACKUP VIEW -->
+        <section class="view" id="view-settings">
+          <div class="settings-grid">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Business Profile &amp; Preferences</h2>
+                  <p class="card-sub">Displayed on invoices, statements, and reports</p>
+                </div>
+              </div>
+              <form id="settingsForm" class="form-stack">
+                <div class="form-row">
+                  <label class="field">
+                    <span>Company Name</span>
+                    <input type="text" class="input" id="setCompanyName" required />
+                  </label>
+                  <label class="field">
+                    <span>Currency</span>
+                    <select class="input" id="setCurrency">
+                      <option value="$">USD ($)</option>
+                      <option value="€">EUR (€)</option>
+                      <option value="£">GBP (£)</option>
+                      <option value="₨">PKR (₨)</option>
+                      <option value="₹">INR (₹)</option>
+                      <option value="AED ">AED</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="form-row">
+                  <label class="field">
+                    <span>Email</span>
+                    <input type="email" class="input" id="setCompanyEmail" />
+                  </label>
+                  <label class="field">
+                    <span>Phone / Tax ID</span>
+                    <input type="text" class="input" id="setCompanyTaxId" />
+                  </label>
+                </div>
+                <label class="field">
+                  <span>Address</span>
+                  <textarea class="input" id="setCompanyAddress" rows="2"></textarea>
+                </label>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary">Save Settings</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Data Management &amp; Backup</h2>
+                  <p class="card-sub">All data is stored locally in your browser</p>
+                </div>
+              </div>
+              <div class="form-stack">
+                <p class="muted-text">Export a full JSON backup of your accounts, invoices, bills, payments, expenses, and ledger entries, or restore from a previous backup.</p>
+                <div class="btn-row wrap">
+                  <button class="btn btn-secondary" id="exportJsonBtn">Export JSON Backup</button>
+                  <label class="btn btn-secondary file-btn">
+                    Import JSON Backup
+                    <input type="file" id="importJsonInput" accept=".json,application/json" hidden />
+                  </label>
+                </div>
+                <hr class="divider" />
+                <div class="btn-row wrap">
+                  <button class="btn btn-secondary" id="resetDemoDataBtn">Load Sample Demo Data</button>
+                  <button class="btn btn-danger" id="clearAllDataBtn">Clear All Transactions</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL SYSTEM -->
+  <div class="modal-overlay hidden" id="modalOverlay" role="dialog" aria-modal="true">
+    <div class="modal" id="modalBox">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalTitle">Modal</h3>
+        <button class="icon-btn" id="modalCloseBtn" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
